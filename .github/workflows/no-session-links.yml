@@ -24,7 +24,9 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
-          pattern='claude\.ai/code/session_|Claude-Session:'
+          # Real links only: an ID after session_, or a trailer followed by a URL. Text that
+          # merely names the pattern ("session_...") does not match.
+          pattern='claude\.ai/code/session_[A-Za-z0-9]{6,}|Claude-Session:[[:space:]]*https?://'
           found=0
           if git log --format='%H%n%B' "$BASE..$HEAD" | grep -nE "$pattern"; then
             echo "::error::A commit message in this pull request contains a Claude session link. Reword the commit (git commit --amend or an interactive rebase) and force-push the branch."
