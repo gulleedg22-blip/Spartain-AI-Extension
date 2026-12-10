@@ -64,6 +64,7 @@ const SECRET_PATTERNS = [
   /sk-[A-Za-z0-9]{20,}/,               // generic sk- keys
   /gh[pousr]_[A-Za-z0-9]{20,}/,        // GitHub tokens
   /AIza[0-9A-Za-z_-]{30,}/,            // Google API keys
+  /claude\.ai\/code\/session_[A-Za-z0-9]+/, // links to private Claude sessions
 ];
 const tracked = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean);
 for (const f of tracked) {

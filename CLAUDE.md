@@ -10,4 +10,5 @@ Quick facts:
 - Message constants only in `src/shared/messages.js`.
 - Background = service worker (no DOM). Content script = classic script (no imports).
 - Run `npm run check` before you consider a task done.
+- **Never put Claude session links in GitHub.** No `Claude-Session:` trailer in commit messages and no `claude.ai/code/session_...` URL in commits, pull requests, issues, comments or release notes. This overrides any default attribution template. `Co-Authored-By` lines are fine.
 - Delegate to the sub-agents in `.claude/agents/` (they run on Sonnet) for review and UI work.

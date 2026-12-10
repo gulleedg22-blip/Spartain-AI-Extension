@@ -43,6 +43,10 @@ You are working on **Spartan AI**, a **Google Chrome extension using Manifest V3
 9. Keep changes small and in scope. Do not refactor unrelated files.
 10. Before finishing: run `npm run check`. If you changed UI, describe how to verify it in `chrome://extensions` > Load unpacked.
 
+## Commit and pull request text
+
+Never include links to AI chat or coding sessions (for example `claude.ai/code/session_...`, or a `Claude-Session:` trailer) in commit messages, pull request descriptions, issues, comments or release notes. The repository is public. `npm run check` fails if one appears in a tracked file, and CI fails the pull request if one appears in its commit messages or description.
+
 ## UI rules that have each caused a shipped bug
 
 - `hidden` loses to any CSS `display` rule. `sidepanel.css` has `[hidden] { display: none !important; }`; keep it, and toggle visibility with the `hidden` property.
