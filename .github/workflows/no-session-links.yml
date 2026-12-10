@@ -1,0 +1,39 @@
+# Fails a pull request whose commit messages or description contain a link to a
+# Claude session (claude.ai/code/session_...) or a Claude-Session trailer.
+# The repository is public; those links should never land on GitHub.
+name: No session links
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Scan commit messages and PR description
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # Real links only: an ID after session_, or a trailer followed by a URL. Text that
+          # merely names the pattern ("session_...") does not match.
+          pattern='claude\.ai/code/session_[A-Za-z0-9]{6,}|Claude-Session:[[:space:]]*https?://'
+          found=0
+          if git log --format='%H%n%B' "$BASE..$HEAD" | grep -nE "$pattern"; then
+            echo "::error::A commit message in this pull request contains a Claude session link. Reword the commit (git commit --amend or an interactive rebase) and force-push the branch."
+            found=1
+          fi
+          if printf '%s\n%s\n' "$PR_TITLE" "$PR_BODY" | grep -nE "$pattern"; then
+            echo "::error::The pull request description contains a Claude session link. Edit the description to remove it."
+            found=1
+          fi
+          exit $found
